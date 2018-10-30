@@ -35,7 +35,7 @@ This command block must never be modified.
 ### Shulker Box
 The shulker box at (654321 0 654322) is used for player inventory manipulation. This involves copying the player's inventory to the shulker box, manipulating the data in the shulker box, then using a custom loot table combined with `/drop` to put the items back in the player's inventory.
 
-Usage of this is described on the  [[player manipulation wiki page|WikiLink]]
+Usage of this is described on the [[player inventory manipulation wiki page|Player Inventory Manipulation]]
 
 ### Sign
 The sign at (654322 0 654322) is used for resolving advanced JSON text components to be copied into text components that only allow formatting and text.
