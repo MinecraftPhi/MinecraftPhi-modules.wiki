@@ -12,7 +12,7 @@ The steps are as follows:
 
    You can do any edits of the inventory that you like. The slot numbers will be different from the player's inventory, but they will always be in the same order as in the player's inventory. The slot numbers are outlined below.
 
-3. Call `ensconcer:modifyinv/apply_hotbar` as the player
+3. Call `ensconcer:modifyinv/apply_*` as the player
 
    This will save the modified slots to the player.
 
