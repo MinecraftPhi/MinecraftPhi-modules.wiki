@@ -1,23 +1,36 @@
 Manipulating the player's inventory as nbt is now possible thanks to block loot tables and the `/drop` command!  
 The steps are as follows:
-1. Call `ensconcer:inventory/start_editing` as the player
+1. Call `ensconcer:modifyinv/setup_whole_inventory` as the player
 
-   This will copy the player's inventory to a temporary location in the shared jukebox, and copy the hotbar slots into the shared shulker box. You can then edit slots 0-8 as if these were the player's hotbar.
+   This will copy the player's inventory to a temporary location in the shared jukebox and sort it into separate lists for the different sections
 
-2. Call `ensconcer:inventory/step/hotbar_to_inventory` as the player
+2. Call `ensconcer:modifyinv/load_*` as the player
 
-   This will save the modified hotbar slots to the player, and copy the inventory slots into the shared shulker box. You can then edit every slot in the shared shulker box as if they were the player's inventory slots, except that the slot numbers are 0-27 instead of 9-36
+   This will load section `*` into the shared shulker box. The sections are outlined below.
 
-3. Call `ensconcer:inventory/step/inventory_to_armor` as the player
+3. Edit the shulker box
 
-   This will save the modified inventory slots to the player, and copy the armor slots into the shared shulker box. You can then edit slots 0-3 as if they were the player's armor slots, in the order: feet, leggings, chest, head
+   You can do any edits of the inventory that you like. The slot numbers will be different from the player's inventory, but they will always be in the same order as in the player's inventory. The slot numbers are outlined below.
 
-4. Call `ensconcer:inventory/step/armor_to_offhand` as the player
+3. Call `ensconcer:modifyinv/apply_hotbar` as the player
 
-   This will save the modified armor slots to the player, and copy the offhand slot into the shared shulker box. You can then edit slot 0 as if it was the player's offhand slot
+   This will save the modified slots to the player.
 
-5. Call `ensconcer:inventory/finish_editing` as the player
+4. Repeat steps 2-3 for each section that you want to edit.
 
-   This will save the modified offhand slot to the player
+   The sections can be done in any order, and any sections that are not used will be left unchanged
 
-> **Note**: This process uses global state, and so you must complete an entire iteration of this before starting another one. An easy way to do this is to put all these calls in one function with the steps inbetween, and calling that function.
+5. Optionally call `ensconcer:modifyinv/cleanup`
+
+   This will clean up all the temporary state used by this process. This is optional and will not break anything if you don't call it, this is just available as an option.
+
+> **Note**: This process uses global state, and so you must complete all your manipulation before calling `ensconcer:modifyinv/setup_whole_inventory`. An easy way to do this is to put all these calls in one function with the steps inbetween, and calling that function.
+
+## Sections
+| Name       | Player Slot Range | Shulker Box Slot Range |
+| ---------- |:-----------------:|:----------------------:|
+| hotbar     | `0b`-`8b`         | `0b`-`8b`              |
+| inventory  | `9b`-`35b`        | `0b`-`26b`             |
+| armor      | `100b`-`103b`     | `0b`-`3b`              |
+| offhand    | `-106b`           | `0b`                   |
+| enderchest | `0b`-`27b`        | `0b`-`27b`             |
