@@ -43,3 +43,7 @@ Just apply the json text to the sign using whatever method you wish, and then co
 ```
 data modify ... set from block 654322 0 654322 Text1
 ```
+
+## Modules
+* [[player inventory manipulation|Player Inventory Manipulation]]
+* [[bitwise operations|Bitwise Operations]]
