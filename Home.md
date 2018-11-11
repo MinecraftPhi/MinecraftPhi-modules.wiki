@@ -44,6 +44,8 @@ Just apply the json text to the sign using whatever method you wish, and then co
 data modify ... set from block 654322 0 654322 Text1
 ```
 
+Ensconcer also uses an entity with the UUID of ec-0-0-0-1, for various utilities. At the end of every tick it will make sure the entity is in the loaded chunk, and has not been killed. DO NOT kill this entity, ensconcer and many datapacks using ensconcer rely on this entity existing. If you do kill this entity, it will be summoned again at the end of the tick, so everything should recover in one tick, but things may glitch or fail while this entity is dead.
+
 ## Modules
 * [[player inventory manipulation|Player Inventory Manipulation]]
 * [[bitwise operations|Bitwise Operations]]
