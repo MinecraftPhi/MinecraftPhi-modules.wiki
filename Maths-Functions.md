@@ -1,0 +1,2 @@
+# pow
+`ensconcer:mathfunc/pow` calculates `$ensconcer.mathfunc.pow.base` raised to the power of `$ensconcer.mathfunc.pow.exp`. These two numbers are assumed to be integers, and the exponent is in the range `0..31`. Numbers outside this range will set `$ensconcer.mathfunc.pow.success` to 0 and not calculate the power. The result is stored in `$ensconcer.mathfunc.pow.result`
