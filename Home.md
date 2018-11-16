@@ -50,3 +50,4 @@ Ensconcer also uses an entity with the UUID of ec-0-0-0-1, for various utilities
 * [[player inventory manipulation|Player Inventory Manipulation]]
 * [[bitwise operations|Bitwise Operations]]
 * [[maths functions|Maths Functions]]
+* [[player information|Player Information]]
