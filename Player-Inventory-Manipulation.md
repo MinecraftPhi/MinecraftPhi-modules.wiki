@@ -24,6 +24,8 @@ The steps are as follows:
 
    This will clean up all the temporary state used by this process. This is optional and will not break anything if you don't call it, this is just available as an option.
 
+If you just want to drop the whole inventory you can call `ensconcer:modifyinv/drop/whole_inventory` as the player instead of doing the above steps. This will not drop the contents of the player's enderchest
+
 > **Note**: This process uses global state, and so you must complete all your manipulation before calling `ensconcer:modifyinv/setup/whole_inventory`. An easy way to do this is to put all these calls in one function with the steps in-between, and calling that function.
 
 ## Sections
