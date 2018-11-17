@@ -1,10 +1,10 @@
 Manipulating the player's inventory as nbt is now possible thanks to block loot tables and the `/drop` command!  
 The steps are as follows:
-1. Call `ensconcer:modifyinv/setup_whole_inventory` as the player
+1. Call `ensconcer:modifyinv/setup/whole_inventory` as the player
 
    This will copy the player's inventory to a temporary location in the shared jukebox and sort it into separate lists for the different sections
 
-2. Call `ensconcer:modifyinv/load_*` as the player
+2. Call `ensconcer:modifyinv/load/*` as the player
 
    This will load section `*` into the shared shulker box. The sections are outlined below.
 
@@ -12,7 +12,7 @@ The steps are as follows:
 
    You can do any edits of the inventory that you like. The slot numbers will be different from the player's inventory, but they will always be in the same order as in the player's inventory. The slot numbers are outlined below.
 
-3. Call `ensconcer:modifyinv/apply_*` as the player
+3. Call `ensconcer:modifyinv/apply/*` as the player
 
    This will save the modified slots to the player.
 
@@ -24,7 +24,7 @@ The steps are as follows:
 
    This will clean up all the temporary state used by this process. This is optional and will not break anything if you don't call it, this is just available as an option.
 
-> **Note**: This process uses global state, and so you must complete all your manipulation before calling `ensconcer:modifyinv/setup_whole_inventory`. An easy way to do this is to put all these calls in one function with the steps inbetween, and calling that function.
+> **Note**: This process uses global state, and so you must complete all your manipulation before calling `ensconcer:modifyinv/setup/whole_inventory`. An easy way to do this is to put all these calls in one function with the steps in-between, and calling that function.
 
 ## Sections
 | Name       | Player Slot Range | Shulker Box Slot Range |
