@@ -1,8 +1,8 @@
 Manipulating the player's inventory as nbt is now possible thanks to block loot tables and the `/drop` command!  
 The steps are as follows:
-1. Call `ensconcer:modifyinv/setup/whole_inventory` as the player
+1. Call `ensconcer:modifyinv/setup/whole_inventory` as the player, and/or `ensconcer:modifyinv/setup/enderchest`
 
-   This will copy the player's inventory to a temporary location in the shared jukebox and sort it into separate lists for the different sections
+   This will copy the player's inventory and/or enderchest to a temporary location in the shared jukebox and sort it into separate lists for the different sections
 
 2. Call `ensconcer:modifyinv/load/*` as the player
 
@@ -12,9 +12,9 @@ The steps are as follows:
 
    You can do any edits of the inventory that you like. The slot numbers will be different from the player's inventory, but they will always be in the same order as in the player's inventory. The slot numbers are outlined below.
 
-3. Call `ensconcer:modifyinv/apply/*` as the player
+3. Call `ensconcer:modifyinv/apply/*` as the player, or `ensconcer:modifyinv/drop/*`
 
-   This will save the modified slots to the player.
+   This will save the modified slots to the player, or drop the slots at the current position and clear those slots in the player's inventory
 
 4. Repeat steps 2-3 for each section that you want to edit.
 
