@@ -1,13 +1,16 @@
-# Ensconcer - Shared Utilities for Minecraft Datapacks
-Ensconcer is a library of utilities for minecraft datapacks that intends to unify data storage and manipulation in minecraft 1.14+
+# Minecraft Phi - Shared Utilities for Minecraft Datapacks
+Phi is a library of utilities for minecraft datapacks that intends to unify data storage and manipulation in minecraft 1.14+
 
-There are plans for extra optional modules with more functions, as well as a transpiler with direct support for Ensconcer to ease the use of various advanced features.
+Phi is split into multiple optional modules that each add some piece of functionality.
+There are plans to create a transpiler with direct support for Phi to ease the use of various advanced features.
 
 ## Setup
-The zip file needs to be placed in the `datapacks` folder of your world. Upon loading the world, or on `/reload`, players will be prompted to complete the setup by clicking on the message every 5 seconds until the setup is complete. This can only be done by operators, and causes the chunk at block (-30000000, 1600) to be force loaded (chunk -1875000, 100).
+Each module contains a datapack that can be added to the `datapacks` folder of your world. In the future some modules will not be able to be downloaded from the repo as they will require the transpiler, however for now all modules are currently `distributable`, meaning they are already in the standard datapack format.
+
+Upon loading the world, or on `/reload`, players will be prompted to complete the setup by clicking on the message, which will show every 5 seconds until the setup is complete. This can only be done by operators, and causes the chunk at block (-30000000, 1600) to be force loaded (chunk -1875000, 100), in every dimension.
 
 ## Usage
-Ensconcer adds 4 blocks to the world for various uses that are shared between datapacks:
+Phi adds 4 blocks to the world for various uses that are shared between datapacks:
 - (-30000000 0 1600): A jukebox with an item in it
 - (-30000000 0 1601): A command block running a function tag
 - (-30000000 0 1602): A shulker box
@@ -28,9 +31,13 @@ The `...` can be any NBT path, anything within this is completely under the cont
 This block is used for storing any data that cannot be stored on the scoreboard, e.g. strings like enchantment ids, or entire NBT compounds like items. However, it is recommended to still use the scoreboard whenever possible, because the scoreboard is more performant.
 
 ### Command Block
-The command block at (-30000000 0 1601) is a repeating command block running the function tag `#ensconcer:overworld_tick`  
-This function tag can be hooked into by a datapack to run functions after entity processing is completed for the current tick.  
-This command block must never be modified.
+The command block at (-30000000 0 1601) is a repeating command block running a function tag. Each dimension runs a different tag:
+- Overworld: `#phi.core:overworld_tick`
+- The Nether: `#phi.core:nether_tick`
+- The End: `#phi.core:end_tick`
+Each of these tags also contains the tag `#phi.core:dimension_tick` by default, and as such this tag will run multiple times in one tick, once for each dimension.
+These function tags can be hooked into by a datapack to run functions after entity summoning is completed for the current tick.  
+These command blocks must never be modified.
 
 ### Shulker Box
 The shulker box at (-30000000 0 1602) is used for player inventory manipulation. This involves copying the player's inventory to the shulker box, manipulating the data in the shulker box, then using a custom loot table combined with `/loot` to put the items back in the player's inventory.
@@ -41,10 +48,10 @@ Usage of this is described in [[player inventory manipulation|Player Inventory M
 The sign at (-30000000 0 1603) is used for resolving advanced JSON text components to be copied into text components that only allow formatting and text.
 Just apply the json text to the sign using whatever method you wish, and then copy the result to another location using
 ```
-data modify ... set from block 654322 0 654322 Text1
+data modify ... set from block -30000000 0 1603 Text1
 ```
 
-Ensconcer also uses an entity with the UUID of ec-0-0-0-1, for various utilities. At the end of every tick it will make sure the entity is in the loaded chunk, and has not been killed. DO NOT kill this entity, ensconcer and many datapacks using ensconcer rely on this entity existing. If you do kill this entity, it will be summoned again at the end of the tick, so everything should recover in one tick, but things may glitch or fail while this entity is dead.
+Phi also uses an entity with the UUID of ec-0-0-0-1, for various utilities. At the end of every tick it will make sure the entity is in the loaded chunk, and has not been killed. DO NOT kill this entity, Phi and many datapacks using Phi rely on this entity existing. If you do kill this entity, it will be summoned again at the end of the tick, so everything should recover in one tick, but things may glitch or fail while this entity is dead.
 
 ## Modules
 * [[player inventory manipulation|Player Inventory Manipulation]]
