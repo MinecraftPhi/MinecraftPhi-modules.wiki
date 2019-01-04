@@ -1,4 +1,4 @@
-Manipulating the player's inventory as nbt is now possible thanks to block loot tables and the `/drop` command!  
+Manipulating the player's inventory as nbt is now possible thanks to block loot tables and the `/loot` command!  
 The steps are as follows:
 1. Call `phi.modifyinv:setup/whole_inventory` as the player, and/or `phi.modifyinv:setup/enderchest`
 
