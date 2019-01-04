@@ -12,11 +12,11 @@ The steps are as follows:
 
    You can do any edits of the inventory that you like. The slot numbers will be different from the player's inventory, but they will always be in the same order as in the player's inventory. The slot numbers are outlined below.
 
-3. Call `phi.modifyinv:apply/*` as the player, or `phi.modifyinv:drop/*`
+4. Call `phi.modifyinv:apply/*` as the player, or `phi.modifyinv:drop/*`
 
    This will save the modified slots to the player when using `apply`, or drop the slots at the current position and clear those slots in the player's inventory when using `drop`
 
-4. Repeat steps 2-3 for each section that you want to edit.
+5. Repeat steps 2-4 for each section that you want to edit.
 
    The sections can be done in any order, and any sections that are not used will be left unchanged
 
@@ -34,3 +34,29 @@ There are plans for functions to manipulate individual slots. Certain slots will
 | armor      | `100b`-`103b`     | `0b`-`3b`              |
 | offhand    | `-106b`           | `0b`                   |
 | enderchest | `0b`-`27b`        | `0b`-`27b`             |
+
+## Individual Slots
+Certain slots have special functions for manipulating just those slots.  
+The steps are as follows:
+1. Call `phi.modifyinv:setup/*` as the player
+
+   This will copy the specified slot to the first slot of the shulker box
+
+2. Edit the shulker box
+
+   You can do any edits of the slot that you like. The slot number will always be 0
+
+3. Call `phi.modifyinv:apply/*` as the player, or `phi.modifyinv:drop/*`
+
+   This will save the modified slot to the player when using `apply`, or drop the slot at the current position and clear the slot in the player's inventory when using `drop`
+
+The slots that can be individually modified are:
+- `mainhand`
+- `offhand`
+- `helmet`
+- `chestplate`
+- `leggings`
+- `boots`
+
+## Clearing slots
+Clearing individual slots can be done by just doing `replaceitem ... air` for the slot, but clearing a whole section of the inventory is done using the function `phi.modifyinv:clear/*` where `*` is one of the sections listed earlier
