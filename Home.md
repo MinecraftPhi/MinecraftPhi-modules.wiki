@@ -59,3 +59,4 @@ Phi also uses an entity with the UUID of ec-0-0-0-1, for various utilities. At t
 * [[maths functions|Maths Functions]]
 * [[player information|Player Information]]
 * [[vector|Vector]]
+* [[random number generation|Random Number Generation]]
