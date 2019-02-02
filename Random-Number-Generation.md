@@ -9,3 +9,8 @@ This module adds a few functions for generating random numbers, and possibly oth
    The seed is input in `$phi.rng.lcg.seed temp` which is modified into the new seed, and the output is stored in `$phi.rng.value temp`
 
    The modified seed should be copied to another score for safe keeping, and restored next time a random number is needed. The seed will be modified on every call
+- `phi.rng:lcg_raw`, same as `phi.rng:lcg`, but has a range of -2147483648..2147483647 (-2^31..2^31-1). However, this is not recommended when converting this to a small range, because the low bits of this number has low entropy. For large ranges this isn't a problem
+- `phi.rng:lcg_range_fast`, this generates a random number from `$phi.rng.range.min temp` inclusive to `phi.rng.range.max temp` exclusive. This uses the LCG algorithm, but may not be perfectly uniform
+- `phi.rng:lcg_range_uniform`, this is the same as `phi.rng:lcg_range_fast`, except is slightly more sophisticated to ensure the output is uniform, at a slight cost to performance
+- `phi.rng:uuid_range_fast`, this generates a random number from `$phi.rng.range.min temp` inclusive to `phi.rng.range.max temp` exclusive. This uses the UUID algorithm, but may not be perfectly uniform
+- `phi.rng:uuid_range_uniform`, this is the same as `phi.rng:uuid_range_fast`, except is slightly more sophisticated to ensure the output is uniform, at a slight cost to performance, and a slight cost to entropy (but for the vast majority of ranges this entropy difference is negligible)
