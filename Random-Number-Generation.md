@@ -16,3 +16,4 @@ This module adds a few functions for generating random numbers, and possibly oth
 - `phi.rng:global_lcg_range_uniform`, same as `phi.rng:lcg_range_uniform` but using the global seed
 - `phi.rng:uuid_range_fast`, this generates a random number from `$phi.rng.range.min temp` inclusive to `$phi.rng.range.max temp` exclusive. This uses the UUID algorithm, but may not be perfectly uniform
 - `phi.rng:uuid_range_uniform`, this is the same as `phi.rng:uuid_range_fast`, except is slightly more sophisticated to ensure the output is uniform, at a slight cost to performance, and a slight cost to entropy (but for the vast majority of ranges this entropy difference is negligible)
+- `phi.rng:bool`, generates a random true (1)/false(0) value. This cannot be seeded, because LCG is not very well suited to separating into individual bits, as such this always uses the UUID technique.
