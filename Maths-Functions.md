@@ -1,6 +1,9 @@
 # pow
 `phi.mathfunc:pow` calculates `$phi.mathfunc.pow.base` raised to the power of `$phi.mathfunc.pow.exp`. These two numbers are assumed to be integers, and the exponent is in the range `0..31`. Numbers outside this range will set `$phi.mathfunc.pow.success` to 0 and not calculate the power. The result is stored in `$phi.mathfunc.pow.result`
 
+# is_pow_2
+`phi.mathfunc:is_pow_2` determines whether the absolute value of `$phi.mathfunc.value temp` is a power of 2 or not. Stores false(0)/true(1) in `$phi.mathfunc.is_pow_2 temp`
+
 # sine and cosine
 The sine and cosine of `RecordItem.tag.phi.mathfunc.angle` can be calculated with a few different functions.
 - `phi.mathfunc:sin_cos_nbt` gets the sine and cosine of the angle, and returns it in `RecordItem.tag.phi.mathfunc.sin` and `RecordItem.tag.phi.mathfunc.cos` respectively
