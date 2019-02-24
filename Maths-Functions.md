@@ -7,7 +7,7 @@
 # sine and cosine
 The sine and cosine of `RecordItem.tag.phi.mathfunc.angle` can be calculated with a few different functions.
 - `phi.mathfunc:sin_cos_nbt` gets the sine and cosine of the angle, and returns it in `RecordItem.tag.phi.mathfunc.sin` and `RecordItem.tag.phi.mathfunc.cos` respectively
-- `ensconcer:mathfunc/sin_cos_score` gets the sine and cosine of the angle, and returns it in `$phi.mathfunc.sin temp` and `$phi.mathfunc.cos temp` respectively with a scale of 2147483647
+- `phi.mathfunc:sin_cos_score` gets the sine and cosine of the angle, and returns it in `$phi.mathfunc.sin temp` and `$phi.mathfunc.cos temp` respectively with a scale of 2147483647
 
 # arctan2
 - `phi.mathfunc:neg_atan2_nbt` calculates the negative arctan2 of the two inputs. This function stores the result in `RecordItem.tag.phi.mathfunc.angle`. The first input is `RecordItem.tag.ensconcer.mathfunc.y`, which corresponds to the y input to the normal atan2 function. The second input is `RecordItem.tag.ensconcer.mathfunc.x`, which corresponds to the x input of the normal atan2 function. This returns the negative of the result because of the internal details of the implementation, and will not change unless NBT operations become possible
