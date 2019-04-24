@@ -33,7 +33,7 @@ There are plans for functions to manipulate individual slots. Certain slots will
 | inventory  | `9b`-`35b`        | `0b`-`26b`             |
 | armor      | `100b`-`103b`     | `0b`-`3b`              |
 | offhand    | `-106b`           | `0b`                   |
-| enderchest | `0b`-`27b`        | `0b`-`27b`             |
+| enderchest | `0b`-`26b`        | `0b`-`26b`             |
 
 ## Individual Slots
 Certain slots have special functions for manipulating just those slots.  
