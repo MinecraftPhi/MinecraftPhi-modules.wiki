@@ -53,6 +53,24 @@ data modify ... set from block -30000000 0 1603 Text1
 
 Phi also uses an entity with the UUID of ec-0-0-0-1, for various utilities. At the end of every tick it will make sure the entity is in the loaded chunk, and has not been killed. DO NOT kill this entity, Phi and many datapacks using Phi rely on this entity existing. If you do kill this entity, it will be summoned again at the end of the tick, so everything should recover in one tick, but things may glitch or fail while this entity is dead.
 
+## Function Tag Hooks
+Phi supplies some function tags to hook into certain events in the lifecycle of the game
+
+### On Load
+- `#phi.core:load`: runs once on world load and on `/reload`. This runs after Phi creates the shared objectives, but may run before the Phi forceloaded chunks are loaded.
+- `#phi.core:full_load`: runs once after all Phi forceloaded chunks are actually loaded and ready to be used
+- `#phi.core:initiated`: runs only once, the first time all Phi forceloaded chunks are loaded, and never runs again, even after a world load or `/reload`. The only way to make it run again is by running `phi.core:resetup`
+- `#phi.core:overworld_load`, `#phi.core:the_nether_load`, `#phi.core:the_end_load`: runs once on world load or on `/reload` after the chunk in the associated dimension is loaded. Runs `in` the associated dimension
+- `#phi.core:dimension_load`: runs 3 times on world load or `/reload`, once for each Phi chunk as it becomes loaded
+
+### Each tick
+- `#phi.core:tick`: runs once each tick, but only if all Phi chunks are loaded
+- `#phi.core:overworld_tick`, `#phi.core:the_nether_tick`, `#phi.core:the_end_tick`: runs once each tick, in the associated dimension, but only if the Phi chunk in the associated dimension is loaded
+- `#phi.core:dimension_tick`: runs up to 3 times each tick, once in each dimension, but only if the Phi chunk in that dimension is loaded
+- `#phi.core:tick_end`: runs once each tick, at the latest time in the tick possible. Only runs if all Phi chunks are loaded. Exact timing of when this occurs may change as new techniques are found to make it run later in the tick.
+- `#phi.core:overworld_bp_tick`, `#phi.core:the_nether_bp_tick`, `#phi.core:the_end_bp_tick`: runs once each tick, during block processing, in the Phi chunk in the associated dimension, but only if the associated chunk is loaded. Block processing occurs after entity processing, which can come in handy for manipulating entities in the same tick they are spawned. Since the Phi chunks are so far away from the origin these tags are likely to run after most other block processing has already occurred, however, this is not guaranteed 
+- `#phi.core:dimension_bp_tick`: runs up to 3 times each tick, once in each dimension, but only if the Phi chunk in that dimension is loaded. Runs during block processing for the associated dimension
+
 ## Modules
 * [[player inventory manipulation|Player Inventory Manipulation]]
 * [[bitwise operations|Bitwise Operations]]
