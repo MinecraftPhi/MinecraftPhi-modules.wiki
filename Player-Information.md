@@ -6,6 +6,6 @@ Note that all these functions must be called as a player, and they replace the i
 - `phi.playerinfo:drop_head` drops the player's head at the current position as an item.
 - `phi.playerinfo:give_head` gives the player their own head
 - `phi.playerinfo:store_head` stores the player's head into slot 0 of the Phi shulker box
-- `phi.playerinfo:name` gets the player's name as plain text and stores it into `RecordItem.tag.phi.playerinfo.name`
-- `phi.playerinfo:suuid` gets the string version of the player's UUID and stores it into `RecordItem.tag.phi.playerinfo.suuid`
-- `phi.playerinfo:name_and_suuid` gets the string version of the player's UUID, and the player's name as plain text, and stores them into `RecordItem.tag.phi.playerinfo.suuid` and `RecordItem.tag.phi.playerinfo.name` respectively
+- `phi.playerinfo:name` gets the player's name as plain text and stores it into `storage phi.playerinfo:temp name`
+- `phi.playerinfo:suuid` gets the string version of the player's UUID and stores it into `storage phi.playerinfo:temp suuid`
+- `phi.playerinfo:name_and_suuid` gets the string version of the player's UUID, and the player's name as plain text, and stores them into `storage phi.playerinfo:temp suuid` and `storage phi.playerinfo:temp name` respectively
