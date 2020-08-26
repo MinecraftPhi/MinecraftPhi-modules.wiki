@@ -20,8 +20,19 @@ Some bedrock is also placed directly above these blocks to protect them.
 These blocks must **not** be destroyed by any datapack, at any point, for any reason.  
 The rest of the chunk, from y=2 and above, is freely available for any use by datapacks. However, these blocks can not be expected to remain untouched by other datapacks, this area is for temporary storage only.
 
+### Storage
+Phi uses command NBT storage for storing data that cannot be stored in a score.
+Each module uses storage `phi.<module>`, meaning each module uses a separate file on disk, making cleanup simpler and reducing the performance impact of accessing storage. Note that this is NOT `phi:<module>` which would put all modules into a single file on disk.
+
+The following `<namespace>:<key>` pairs are used in phi:
+- `phi.<module>:temp`, parameters and return values of functions, not expected to last beyond the current function call
+- `phi.<module>:global`, long term storage of non-score values
+
 ### Jukebox
-The jukebox located at (-30000000 0 1600) is for data storage. It contains an item with a `tag` tag. All accesses to this data should be in the form:
+The jukebox located at (-30000000 0 1600) is for data storage. It contains an item with a `tag` tag.
+Use of the jukebox is not recommended, it is kept for backwards compatibility only. All uses of the jukebox have been moved to storage.
+
+All accesses to the jukebox data should be in the form:
 ```
 RecordItem.tag.<namespace>...
 ```
