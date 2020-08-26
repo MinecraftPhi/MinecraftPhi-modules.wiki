@@ -1,4 +1,4 @@
-The bitwise operations take two parameters, `$phi.bitwise.a` and `$phi.bitwise.b` which are both fakeplayers on the `phitemp` objective, and may be modified by the function. The result of the operation is put in `$phi.bitwise.result`
+The bitwise operations take two parameters, `$phi.bitwise.a` and `$phi.bitwise.b` which are both fakeplayers on the `phitemp` objective, and may be modified by the function. The result of the operation is put in `$phi.bitwise.result` on the same objective
 
 Functions:
 * `phi.bitwise:and`, perform a bitwise and between the two parameters
