@@ -12,4 +12,4 @@ Note that the angle **must** be a `float`, not a `double` or other data type
 
 # arctan2
 - `phi.mathfunc:neg_atan2_nbt` calculates the negative arctan2 of the two inputs. This function stores the result in `storage phi.mathfunc:temp angle`. The first input is `storage phi.mathfunc:temp y`, which corresponds to the y input to the normal atan2 function. The second input is `storage phi.mathfunc:temp x`, which corresponds to the x input of the normal atan2 function. Note that the inputs **must** be `double`, not `float` or any other datatype. This returns the negative of the result because of the internal details of the implementation, and will not change unless NBT operations become possible
-- `phi.mathfunc:atan2_score` is the same as `ensconcer:mathfunc/neg_atan2_nbt` except the result is stored in `$phi.mathfunc.angle` with a scale of -11930464, which negates it to get the real result
+- `phi.mathfunc:atan2_score` is the same as `phi.mathfunc:neg_atan2_nbt` except the result is stored in `$phi.mathfunc.angle` with a scale of -11930464, which negates it to get the real result
