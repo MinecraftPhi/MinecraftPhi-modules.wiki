@@ -13,7 +13,7 @@ Upon loading the world, or on `/reload`, players will be prompted to complete th
 Phi adds 4 blocks to the world for various uses that are shared between datapacks:
 - (-30000000 0 1600): A jukebox with an item in it
 - (-30000000 0 1601): A command block running a function tag
-- (-30000000 0 1602): A shulker box
+- (-30000000 0 1602): A yellow shulker box
 - (-30000000 0 1603): A sign
 
 Some bedrock is also placed directly above these blocks to protect them.  
@@ -51,8 +51,10 @@ Each of these tags also contains the tag `#phi.core:dimension_bp_tick` by defaul
 These function tags can be hooked into by a datapack to run functions after entity summoning is completed for the current tick.  
 These command blocks must never be modified.
 
-### Shulker Box
+### Yellow Shulker Box
 The shulker box at (-30000000 0 1602) is used for player inventory manipulation. This involves copying the player's inventory to the shulker box, manipulating the data in the shulker box, then using a custom loot table combined with `/loot` to put the items back in the player's inventory.
+
+The shulker box **must** be a yellow shulker box, not any other colours, as the loot table is specifically overriding the yellow shulker box mined loot table
 
 Usage of this is described in [[player inventory manipulation|Player Inventory Manipulation]]
 
